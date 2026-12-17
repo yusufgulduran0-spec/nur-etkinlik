@@ -1,969 +1,653 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Nur Etkinlik - Akademik Etkinlik Yönetim Paneli</title>
-
-    <!-- iOS PWA Meta Etiketleri -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Nur Etkinlik">
-    <meta name="theme-color" content="#344B39">
-
-    <!-- Apple Touch Icon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23344B39'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='44' fill='%23EDE0C3'%3EN%3C/text%3E%3C/svg%3E">
-
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- SheetJS (xlsx) - 5 Sekmeli Kurumsal Excel Raporu İndirme -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                    },
-                    colors: {
-                        kiremit: '#8F3027',
-                        'kiremit-soft': '#F8ECEA',
-                        nefti: '#344B39',
-                        'nefti-light': '#46644D',
-                        'nefti-soft': '#EBF1EC',
-                        krem: '#EDE0C3',
-                        'krem-light': '#F6F2E7',
-                        'krem-bg': '#F3EFE4',
-                        hardal: '#CBA34C',
-                        'hardal-soft': '#FAF3DF',
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nur Etkinlik" />
+  <meta name="theme-color" content="#344B39" />
+  <title>Nur Etkinlik — Akademik Etkinlik Yönetim Paneli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kiremit: '#8F3027',
+            nefti: '#344B39',
+            krem: '#EDE0C3',
+            hardal: '#CBA34C',
+            koyu: '#1F2A22',
+            acik: '#F9F6F0'
+          }
         }
-    </script>
-
-    <style>
-        body {
-            background-color: #E3DDD0;
-            color: #1E2320;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .safe-top {
-            padding-top: max(1rem, env(safe-area-inset-top));
-        }
-        .safe-bottom {
-            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F9F6F0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 767px) {
+      .safe-bottom { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    }
+  </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex justify-center sm:py-6">
+<body class="text-slate-800 min-h-screen flex flex-col md:flex-row">
 
-    <!-- Ana Mobil Uygulama Çerçevesi -->
-    <div id="app" class="w-full max-w-md min-h-screen sm:min-h-[844px] sm:rounded-[34px] sm:shadow-2xl sm:border sm:border-black/10 bg-krem-bg flex flex-col relative overflow-x-hidden pb-24">
-
-        <!-- Toast Bildirimi -->
-        <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] px-4 py-2.5 rounded-2xl bg-nefti text-krem text-xs font-semibold shadow-xl transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 max-w-[90%]">
-            <svg class="w-4 h-4 text-hardal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-            <span id="toast-text">Kaydedildi</span>
+  <!-- MASAÜSTÜ SOL YAN MENÜ (SIDEBAR) -->
+  <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-nefti text-white shadow-xl z-40">
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-krem text-nefti flex items-center justify-center font-bold text-lg shadow">
+          <i class="fa-solid fa-calendar-check"></i>
         </div>
-
-        <!-- ======================= ÜST SABİT BAŞLIK (HEADER) ======================= -->
-        <header id="main-header" class="bg-nefti text-white px-4 pb-4 safe-top sticky top-0 z-30 shadow-md sm:rounded-t-[34px]">
-            <div class="flex items-center justify-between gap-2">
-                <!-- Logo ve Başlık -->
-                <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchView('events')">
-                    <div class="w-10 h-10 rounded-2xl bg-krem text-nefti flex items-center justify-center font-extrabold text-lg shadow-inner shrink-0">
-                        N
-                    </div>
-                    <div class="min-w-0">
-                        <h1 class="text-base font-extrabold tracking-tight leading-tight text-krem">Nur Etkinlik</h1>
-                        <p class="text-[11px] text-white/75 font-medium truncate">Akademik Etkinlik Yönetim Paneli</p>
-                    </div>
-                </div>
-
-                <!-- Excel İndir (.xlsx) Butonu -->
-                <button onclick="exportToExcel()" class="shrink-0 flex items-center gap-1.5 bg-hardal hover:bg-hardal/90 text-[#1E2320] px-3 py-2 rounded-xl text-[11px] font-extrabold shadow-md active:scale-95 transition-transform">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-                    <span>Excel İndir (.xlsx)</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- ======================= 1. ETKİNLİKLER (ANA SAYFA) ======================= -->
-        <main id="view-events" class="flex-1 px-4 pt-4 space-y-4">
-            <!-- Özet KPI Kartları -->
-            <section class="grid grid-cols-3 gap-2.5">
-                <div class="bg-white rounded-2xl p-3 shadow-sm border border-black/5">
-                    <p class="text-[10px] font-semibold text-neutral-500 uppercase tracking-wide">Etkinlik</p>
-                    <p id="stat-events" class="text-xl font-extrabold text-nefti mt-0.5">0</p>
-                </div>
-                <div class="bg-white rounded-2xl p-3 shadow-sm border border-black/5 cursor-pointer active:scale-[0.98]" onclick="switchView('supplies')">
-                    <p class="text-[10px] font-semibold text-neutral-500 uppercase tracking-wide">Alınacak</p>
-                    <p id="stat-supplies" class="text-xl font-extrabold text-hardal mt-0.5">0</p>
-                </div>
-                <div class="bg-white rounded-2xl p-3 shadow-sm border border-black/5 cursor-pointer active:scale-[0.98]" onclick="openModal('modal-urgent')">
-                    <p class="text-[10px] font-semibold text-kiremit uppercase tracking-wide">Acil İstek</p>
-                    <p id="stat-urgent" class="text-xl font-extrabold text-kiremit mt-0.5">0</p>
-                </div>
-            </section>
-
-            <!-- Etkinlik Listesi Başlığı -->
-            <div class="flex items-center justify-between pt-1">
-                <div>
-                    <h2 class="text-base font-extrabold text-nefti leading-tight">Aktif Etkinlikler</h2>
-                    <p class="text-[11px] text-neutral-500">Detay ve süreç yönetimi için karta dokunun</p>
-                </div>
-                <button onclick="openModal('modal-event')" class="text-xs font-bold bg-nefti text-krem px-3 py-2 rounded-xl shadow-sm active:scale-95 transition-transform shrink-0">
-                    + Yeni Etkinlik
-                </button>
-            </div>
-
-            <!-- Etkinlik Kartları -->
-            <div id="events-list" class="space-y-3 pb-4"></div>
-        </main>
-
-        <!-- ======================= 2. ETKİNLİK DETAY (DRILL-DOWN) ======================= -->
-        <main id="view-detail" class="hidden flex-1 px-4 pt-3 space-y-4">
-            <!-- Üst Geri Dön ve ID -->
-            <div class="flex items-center justify-between gap-2">
-                <button onclick="switchView('events')" class="flex items-center gap-1.5 text-xs font-bold text-nefti bg-white px-3 py-2 rounded-xl border border-black/5 shadow-sm active:scale-95">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 19l-7-7 7-7"/></svg>
-                    <span>Etkinliklere Dön</span>
-                </button>
-                <span id="detail-id" class="text-[11px] font-extrabold tracking-wider text-neutral-500 bg-krem px-2.5 py-1 rounded-lg">ETK-01</span>
-            </div>
-
-            <!-- Etkinlik Özet & Durum Kartı -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-black/5 space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                    <h2 id="detail-title" class="text-lg font-extrabold text-[#1E2320] leading-snug"></h2>
-                    <button onclick="deleteCurrentEvent()" class="text-neutral-400 hover:text-kiremit p-1" title="Etkinliği Sil" aria-label="Etkinliği Sil">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 gap-1.5 text-xs text-neutral-600">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-nefti shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <span id="detail-date" class="font-medium"></span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-kiremit shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        <span id="detail-location" class="font-medium"></span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-hardal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                        <span>Sorumlu: <strong id="detail-owner" class="text-[#1E2320]"></strong></span>
-                    </div>
-                </div>
-
-                <!-- Durum Seçici -->
-                <div class="pt-1 flex items-center gap-2">
-                    <span class="text-[11px] font-bold text-neutral-500 uppercase">Durum:</span>
-                    <div class="flex gap-1.5 flex-wrap" id="detail-status-switcher"></div>
-                </div>
-
-                <!-- Süreç İlerleme Çubuğu -->
-                <div class="pt-1 space-y-1.5">
-                    <div class="flex justify-between text-[11px] font-bold">
-                        <span class="text-neutral-500">Genel Hazırlık İlerlemesi</span>
-                        <span id="detail-progress-text" class="text-nefti">%0</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-krem-light rounded-full overflow-hidden">
-                        <div id="detail-progress-bar" class="h-full bg-nefti rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4 İç Sekme -->
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="detail-tabs">
-                <button onclick="switchDetailTab('supplies')" id="dtab-supplies" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-nefti text-krem shadow-sm">Tedarik & Alınacaklar</button>
-                <button onclick="switchDetailTab('contacts')" id="dtab-contacts" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-white text-neutral-600 border border-black/5">Aranacaklar</button>
-                <button onclick="switchDetailTab('invoices')" id="dtab-invoices" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-white text-neutral-600 border border-black/5">Faturalar & Bütçe</button>
-                <button onclick="switchDetailTab('urgent')" id="dtab-urgent" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-white text-neutral-600 border border-black/5">Hızlı İstekler</button>
-            </div>
-
-            <!-- Dinamik Sekme İçeriği ve Ekle Butonu -->
-            <div class="flex items-center justify-between">
-                <h3 id="detail-tab-title" class="text-sm font-extrabold text-nefti">Tedarik & Alınacaklar</h3>
-                <button onclick="openAddForCurrentEvent()" id="detail-tab-add-btn" class="text-xs font-bold bg-nefti text-krem px-3 py-1.5 rounded-xl active:scale-95">
-                    + Ekle
-                </button>
-            </div>
-
-            <div id="detail-tab-content" class="space-y-2.5 pb-4"></div>
-        </main>
-
-        <!-- ======================= 3. TEDARİK (TÜM ETKİNLİKLER) ======================= -->
-        <main id="view-supplies" class="hidden flex-1 px-4 pt-4 space-y-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-lg font-extrabold text-nefti">Tedarik & Alınacaklar</h2>
-                    <p class="text-xs text-neutral-500">Tüm etkinliklerin birleşik malzeme listesi</p>
-                </div>
-                <button onclick="openModal('modal-supply')" class="text-xs font-bold bg-nefti text-krem px-3 py-2 rounded-xl active:scale-95">+ Ekle</button>
-            </div>
-            <div id="supplies-list" class="space-y-2.5 pb-4"></div>
-        </main>
-
-        <!-- ======================= 4. REHBER (TÜM KİŞİLER) ======================= -->
-        <main id="view-contacts" class="hidden flex-1 px-4 pt-4 space-y-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-lg font-extrabold text-nefti">Rehber & Aranacaklar</h2>
-                    <p class="text-xs text-neutral-500">Tek tıkla iPhone üzerinden arama yap</p>
-                </div>
-                <button onclick="openModal('modal-contact')" class="text-xs font-bold bg-nefti text-krem px-3 py-2 rounded-xl active:scale-95">+ Kişi</button>
-            </div>
-            <div id="contacts-list" class="space-y-2.5 pb-4"></div>
-        </main>
-
-        <!-- ======================= 5. FATURALAR (TÜM FATURALAR) ======================= -->
-        <main id="view-invoices" class="hidden flex-1 px-4 pt-4 space-y-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-lg font-extrabold text-nefti">Faturalar & Bütçe</h2>
-                    <p class="text-xs text-neutral-500">Duruma dokunarak aşamayı değiştir</p>
-                </div>
-                <button onclick="openModal('modal-invoice')" class="text-xs font-bold bg-nefti text-krem px-3 py-2 rounded-xl active:scale-95">+ Fatura</button>
-            </div>
-
-            <!-- Bütçe Özet Kartı -->
-            <div class="bg-nefti text-krem rounded-2xl p-4 shadow-md flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] uppercase tracking-wider text-white/70 font-semibold">Toplam Fatura Tutarı</p>
-                    <p id="invoice-total" class="text-2xl font-extrabold mt-0.5 text-krem">0,00 ₺</p>
-                </div>
-                <div class="text-right text-xs space-y-1">
-                    <div id="inv-stat-paid" class="font-bold text-hardal">0 Ödendi</div>
-                    <div id="inv-stat-pending" class="text-white/80">0 Süreçte</div>
-                </div>
-            </div>
-
-            <div id="invoices-list" class="space-y-2.5 pb-4"></div>
-        </main>
-
-        <!-- ======================= ALT NAVİGASYON BAR (5'Lİ) ======================= -->
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-black/10 px-2 pt-2 safe-bottom grid grid-cols-5 items-end z-40 sm:rounded-b-[34px]">
-            <button onclick="switchView('events')" id="nav-events" class="nav-btn flex flex-col items-center gap-1 py-1 text-nefti">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                <span class="text-[10px] font-bold">Etkinlikler</span>
-            </button>
-
-            <button onclick="switchView('supplies')" id="nav-supplies" class="nav-btn flex flex-col items-center gap-1 py-1 text-neutral-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-                <span class="text-[10px] font-bold">Tedarik</span>
-            </button>
-
-            <!-- Ortada Öne Çıkan + Hızlı İstek Butonu -->
-            <div class="flex flex-col items-center justify-center relative -top-4">
-                <button onclick="openModal('modal-urgent')" class="w-14 h-14 rounded-2xl bg-kiremit text-white shadow-lg shadow-kiremit/40 flex items-center justify-center active:scale-95 transition-transform border-4 border-krem-bg" aria-label="Hızlı İstek Ekle">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M12 4v16m8-8H4"/></svg>
-                </button>
-                <span class="text-[9px] font-extrabold text-kiremit mt-0.5">+ Hızlı İstek</span>
-            </div>
-
-            <button onclick="switchView('contacts')" id="nav-contacts" class="nav-btn flex flex-col items-center gap-1 py-1 text-neutral-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                <span class="text-[10px] font-bold">Rehber</span>
-            </button>
-
-            <button onclick="switchView('invoices')" id="nav-invoices" class="nav-btn flex flex-col items-center gap-1 py-1 text-neutral-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
-                <span class="text-[10px] font-bold">Faturalar</span>
-            </button>
-        </nav>
-
-        <!-- ======================= MODALLAR ======================= -->
-
-        <!-- 1. Hızlı İstek Modal -->
-        <div id="modal-urgent" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 safe-bottom shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-extrabold text-kiremit">⚡ Hızlı / Acil İstek Ekle</h3>
-                    <button onclick="closeModal('modal-urgent')" class="w-8 h-8 rounded-full bg-krem-light text-neutral-500 flex items-center justify-center font-bold">✕</button>
-                </div>
-                <form onsubmit="addUrgent(event)" class="space-y-3">
-                    <select id="u-event" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm font-medium" required></select>
-                    <input id="u-who" type="text" placeholder="Kim istedi? (ör: Dekanlık)" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <textarea id="u-note" rows="2" placeholder="Talep / Not detayı..." class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm resize-none" required></textarea>
-                    <div>
-                        <label class="text-[11px] font-bold text-neutral-500 uppercase">Öncelik</label>
-                        <div class="grid grid-cols-3 gap-2 mt-1">
-                            <label class="cursor-pointer"><input type="radio" name="u-priority" value="Yüksek" class="peer hidden" checked><span class="block text-center py-2 rounded-xl text-xs font-bold border border-kiremit/30 text-kiremit peer-checked:bg-kiremit peer-checked:text-white">Yüksek</span></label>
-                            <label class="cursor-pointer"><input type="radio" name="u-priority" value="Orta" class="peer hidden"><span class="block text-center py-2 rounded-xl text-xs font-bold border border-hardal/50 text-[#856722] peer-checked:bg-hardal peer-checked:text-white">Orta</span></label>
-                            <label class="cursor-pointer"><input type="radio" name="u-priority" value="Düşük" class="peer hidden"><span class="block text-center py-2 rounded-xl text-xs font-bold border border-nefti/30 text-nefti peer-checked:bg-nefti peer-checked:text-white">Düşük</span></label>
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-kiremit text-white font-bold text-sm shadow-md">Kaydet</button>
-                </form>
-            </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight tracking-tight">Nur Etkinlik</h1>
+          <p class="text-[11px] text-krem/80">Akademik Etkinlik Yönetimi</p>
         </div>
-
-        <!-- 2. Yeni Etkinlik Modal -->
-        <div id="modal-event" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 safe-bottom shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-extrabold text-nefti">Yeni Etkinlik Oluştur</h3>
-                    <button onclick="closeModal('modal-event')" class="w-8 h-8 rounded-full bg-krem-light text-neutral-500 flex items-center justify-center font-bold">✕</button>
-                </div>
-                <form onsubmit="addEvent(event)" class="space-y-3">
-                    <input id="e-title" type="text" placeholder="Etkinlik Adı" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input id="e-date" type="date" class="w-full bg-krem-light rounded-xl px-3 py-2.5 text-sm" required>
-                        <select id="e-status" class="w-full bg-krem-light rounded-xl px-3 py-2.5 text-sm">
-                            <option value="Planlandı">Planlandı</option>
-                            <option value="Hazırlıkta" selected>Hazırlıkta</option>
-                            <option value="Tamamlandı">Tamamlandı</option>
-                        </select>
-                    </div>
-                    <input id="e-location" type="text" placeholder="Konum / Salon" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <input id="e-owner" type="text" value="Şüheda" placeholder="Sorumlu" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-nefti text-krem font-bold text-sm shadow-md">Etkinliği Ekle</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- 3. Tedarik Ekle Modal -->
-        <div id="modal-supply" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 safe-bottom shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-extrabold text-nefti">Tedarik / Malzeme Ekle</h3>
-                    <button onclick="closeModal('modal-supply')" class="w-8 h-8 rounded-full bg-krem-light text-neutral-500 flex items-center justify-center font-bold">✕</button>
-                </div>
-                <form onsubmit="addSupply(event)" class="space-y-3">
-                    <select id="s-event" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm font-medium" required></select>
-                    <input id="s-name" type="text" placeholder="Malzeme / Hizmet Adı" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input id="s-qty" type="text" placeholder="Adet (ör: 150)" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                        <input id="s-vendor" type="text" placeholder="Tedarikçi / Birim" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm">
-                    </div>
-                    <input id="s-note" type="text" placeholder="Not (opsiyonel)" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm">
-                    <button type="submit" class="w-full py-3 rounded-xl bg-nefti text-krem font-bold text-sm shadow-md">Listeye Ekle</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- 4. Kişi Ekle Modal -->
-        <div id="modal-contact" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 safe-bottom shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-extrabold text-nefti">Rehbere Kişi Ekle</h3>
-                    <button onclick="closeModal('modal-contact')" class="w-8 h-8 rounded-full bg-krem-light text-neutral-500 flex items-center justify-center font-bold">✕</button>
-                </div>
-                <form onsubmit="addContact(event)" class="space-y-3">
-                    <select id="c-event" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm font-medium" required></select>
-                    <input id="c-name" type="text" placeholder="Ad Soyad / Birim" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <input id="c-phone" type="tel" placeholder="Telefon (05xx... veya Dahili)" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <input id="c-topic" type="text" placeholder="Arama Konusu" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-nefti text-krem font-bold text-sm shadow-md">Kişiyi Kaydet</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- 5. Fatura Ekle Modal -->
-        <div id="modal-invoice" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 safe-bottom shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-extrabold text-nefti">Yeni Fatura Kaydı</h3>
-                    <button onclick="closeModal('modal-invoice')" class="w-8 h-8 rounded-full bg-krem-light text-neutral-500 flex items-center justify-center font-bold">✕</button>
-                </div>
-                <form onsubmit="addInvoice(event)" class="space-y-3">
-                    <select id="i-event" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm font-medium" required></select>
-                    <input id="i-vendor" type="text" placeholder="Firma / Fatura Kalemi" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input id="i-no" type="text" placeholder="Fatura No" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm">
-                        <input id="i-amount" type="number" step="0.01" min="0" placeholder="Tutar (TL)" class="w-full bg-krem-light rounded-xl px-3.5 py-2.5 text-sm" required>
-                    </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-nefti text-krem font-bold text-sm shadow-md">Faturayı Ekle</button>
-                </form>
-            </div>
-        </div>
-
+      </div>
     </div>
 
-    <!-- ======================= UYGULAMA JAVASCRIPT KODLARI ======================= -->
-    <script>
-        const STORAGE_KEY = 'nur_etkinlik_pro_v3';
-        let currentView = 'events';
-        let selectedEventId = null;
-        let currentDetailTab = 'supplies';
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <button onclick="switchMainView('etkinlikler')" data-nav="etkinlikler" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+        <i class="fa-solid fa-layer-group w-5 text-center"></i> Etkinlikler
+      </button>
+      <button onclick="switchMainView('tedarik')" data-nav="tedarik" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+        <i class="fa-solid fa-boxes-stacked w-5 text-center"></i> Alınacaklar & Tedarik
+      </button>
+      <button onclick="switchMainView('iletisim')" data-nav="iletisim" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+        <i class="fa-solid fa-phone-volume w-5 text-center"></i> Aranacaklar
+      </button>
+      <button onclick="switchMainView('faturalar')" data-nav="faturalar" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+        <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i> Faturalar & Bütçe
+      </button>
+      <button onclick="switchMainView('istekler')" data-nav="istekler" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+        <i class="fa-solid fa-bolt w-5 text-center"></i> Hızlı İstekler
+      </button>
+    </nav>
 
-        const defaultState = {
-            events: [
-                {
-                    id: 'ETK-01',
-                    title: 'Tıp Fakültesi Ulusal Sempozyumu',
-                    date: '2026-12-22',
-                    location: 'Kavacık Konferans Salonu',
-                    status: 'Hazırlıkta',
-                    owner: 'Şüheda'
-                },
-                {
-                    id: 'ETK-02',
-                    title: 'Kariyer ve Girişimcilik Günleri',
-                    date: '2027-01-14',
-                    location: 'Ana Kampüs Fuaye',
-                    status: 'Planlandı',
-                    owner: 'Şüheda'
-                }
-            ],
-            supplies: [
-                { id: 'SP-1', eventId: 'ETK-01', name: 'Yaka Kartı & İp', qty: '150', vendor: 'Matbaa X', status: 'Sipariş Verildi', note: '20 Aralık teslim', done: false },
-                { id: 'SP-2', eventId: 'ETK-01', name: 'Kalem Pil (Mikrofon için)', qty: '12', vendor: 'İdari İşler', status: 'Alındı', note: 'Teknik ekibe bırakıldı', done: true },
-                { id: 'SP-3', eventId: 'ETK-02', name: 'Kokteyl İkramlık', qty: '200 Kişi', vendor: 'Catering Y', status: 'Teklif Bekliyor', note: 'Bütçe onayı gerekli', done: false }
-            ],
-            contacts: [
-                { id: 'CT-1', eventId: 'ETK-01', name: 'Prof. Dr. Ahmet Y.', phone: '05320000000', topic: 'Konuşmacı sunum dosyası', status: 'Arandı - Onaylandı', updated: '16.12.2026' },
-                { id: 'CT-2', eventId: 'ETK-01', name: 'Teknik İşler (Salon)', phone: '1234', topic: 'Ses sistemi testi', status: 'Aranacak', updated: '-' },
-                { id: 'CT-3', eventId: 'ETK-02', name: 'Kurumsal İletişim', phone: '1105', topic: 'Afiş ve duyuru paylaşımı', status: 'Aranacak', updated: '17.12.2026' }
-            ],
-            invoices: [
-                { id: 'INV-1', eventId: 'ETK-01', vendor: 'Matbaa X (Baskı & Yaka Kartı)', invoiceNo: 'FTR-2026-842', amount: 8500, status: 'Muhasebede', date: '16.12.2026' },
-                { id: 'INV-2', eventId: 'ETK-01', vendor: 'Çiçekçi Z (Sahne Aranjmanı)', invoiceNo: '-', amount: 2200, status: 'Bekliyor', date: '-' },
-                { id: 'INV-3', eventId: 'ETK-02', vendor: 'Plaket & Hediye Seti', invoiceNo: 'FTR-2026-901', amount: 5400, status: 'Ödendi', date: '10.12.2026' }
-            ],
-            urgentNotes: [
-                { id: 'UR-1', datetime: '17.12 / 09:30', eventId: 'ETK-01', who: 'Dekanlık', note: '3 tane ekstra uzatma kablosu lazım', priority: 'Yüksek', done: false },
-                { id: 'UR-2', datetime: '17.12 / 09:45', eventId: 'ETK-01', who: 'Konuşmacı Asistanı', note: 'Çay/su ikramı VIP odaya erken gelsin', priority: 'Orta', done: true }
-            ]
-        };
+    <div class="p-4 border-t border-white/10 space-y-2">
+      <button onclick="openModal('hizliIstekModal')" class="w-full flex items-center justify-center gap-2 bg-kiremit hover:bg-kiremit/90 text-white py-2.5 px-4 rounded-xl text-sm font-semibold shadow transition">
+        <i class="fa-solid fa-plus"></i> Acil İstek Not Et
+      </button>
+      <button onclick="exportToExcel()" class="w-full flex items-center justify-center gap-2 bg-hardal hover:bg-hardal/90 text-slate-900 py-2.5 px-4 rounded-xl text-sm font-semibold shadow transition">
+        <i class="fa-solid fa-file-excel"></i> Excel İndir (.xlsx)
+      </button>
+    </div>
+  </aside>
 
-        let state = loadState();
+  <!-- ANA İÇERİK ALANI -->
+  <div class="flex-1 flex flex-col md:pl-64 min-h-screen">
+    <!-- ÜST BAR (HEADER) -->
+    <header class="sticky top-0 z-30 bg-nefti md:bg-white text-white md:text-slate-800 shadow-sm md:border-b md:border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="backBtn" onclick="closeDetail()" class="hidden w-9 h-9 rounded-full bg-white/15 md:bg-slate-100 flex items-center justify-center hover:bg-white/25 md:hover:bg-slate-200 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="truncate">
+            <h2 id="headerTitle" class="font-bold text-base md:text-xl truncate">Etkinlikler</h2>
+            <p id="headerSubtitle" class="text-[11px] md:text-xs opacity-80 md:text-slate-500 truncate">Tüm akademik süreçler tek yerde</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="exportToExcel()" class="md:hidden bg-hardal text-slate-900 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-file-excel"></i> Excel
+          </button>
+          <button onclick="openNewEventModal()" class="bg-white/15 md:bg-nefti hover:bg-white/25 md:hover:bg-nefti/90 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-lg text-xs md:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Yeni Etkinlik</span>
+          </button>
+        </div>
+      </div>
+    </header>
 
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? JSON.parse(raw) : structuredClone(defaultState);
-            } catch (e) {
-                return structuredClone(defaultState);
-            }
-        }
+    <!-- DİNAMİK SAYFA İÇERİĞİ -->
+    <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-4 md:px-8 py-5 safe-bottom"></main>
+  </div>
 
-        function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
+  <!-- MOBİL ALT NAVİGASYON BAR (5'Lİ) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-40 pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-5 h-16 items-center relative">
+      <button onclick="switchMainView('etkinlikler')" data-nav="etkinlikler" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium">
+        <i class="fa-solid fa-layer-group text-lg"></i><span>Etkinlik</span>
+      </button>
+      <button onclick="switchMainView('tedarik')" data-nav="tedarik" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium">
+        <i class="fa-solid fa-boxes-stacked text-lg"></i><span>Tedarik</span>
+      </button>
+      <div class="flex justify-center">
+        <button onclick="openModal('hizliIstekModal')" class="-mt-7 w-14 h-14 rounded-full bg-kiremit text-white shadow-lg border-4 border-white flex items-center justify-center text-xl active:scale-95 transition">
+          <i class="fa-solid fa-bolt"></i>
+        </button>
+      </div>
+      <button onclick="switchMainView('iletisim')" data-nav="iletisim" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium">
+        <i class="fa-solid fa-phone-volume text-lg"></i><span>Aranacak</span>
+      </button>
+      <button onclick="switchMainView('faturalar')" data-nav="faturalar" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium">
+        <i class="fa-solid fa-file-invoice-dollar text-lg"></i><span>Fatura</span>
+      </button>
+    </div>
+  </nav>
 
-        function showToast(msg) {
-            const el = document.getElementById('toast');
-            document.getElementById('toast-text').textContent = msg;
-            el.classList.remove('opacity-0', 'pointer-events-none');
-            setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
-        }
+  <!-- MODAL: YENİ ETKİNLİK -->
+  <div id="newEventModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white w-full md:max-w-lg rounded-t-2xl md:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-lg text-nefti">Yeni Etkinlik Ekle</h3>
+        <button onclick="closeModal('newEventModal')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <form onsubmit="addEvent(event)" class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Etkinlik Adı *</label>
+          <input required id="evTitle" type="text" placeholder="Örn: Mühendislik Zirvesi" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm focus:ring-2 focus:ring-nefti outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Tarih *</label>
+            <input required id="evDate" type="date" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Durum</label>
+            <select id="evStatus" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none bg-white">
+              <option>Planlandı</option>
+              <option selected>Hazırlıkta</option>
+              <option>Onay Bekliyor</option>
+              <option>Tamamlandı</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Konum / Salon</label>
+          <input id="evLocation" type="text" placeholder="Örn: Kavacık Konferans Salonu" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Sorumlu</label>
+          <input id="evOwner" type="text" value="Şüheda" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-nefti text-white py-2.5 rounded-xl font-semibold text-sm hover:bg-nefti/90 transition">Etkinliği Kaydet</button>
+      </form>
+    </div>
+  </div>
 
-        function formatDateTR(dateStr) {
-            if (!dateStr) return '-';
-            const parts = dateStr.split('-');
-            return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : dateStr;
-        }
+  <!-- MODAL: HIZLI / ACİL İSTEK -->
+  <div id="hizliIstekModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white w-full md:max-w-lg rounded-t-2xl md:rounded-2xl p-5 space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-lg text-kiremit"><i class="fa-solid fa-bolt mr-1.5"></i>Acil / Gayri Resmi İstek Not Et</h3>
+        <button onclick="closeModal('hizliIstekModal')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <form onsubmit="addQuickRequest(event)" class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-600">İlgili Etkinlik</label>
+          <select id="qrEventId" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm bg-white outline-none"></select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Kim İstedi?</label>
+          <input id="qrWho" type="text" placeholder="Örn: Dekanlık / Prof. Ahmet Bey" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Talep / Not *</label>
+          <textarea required id="qrNote" rows="2" placeholder="Örn: 3 tane uzatma kablosu ve VIP odaya çay..." class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none"></textarea>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Öncelik</label>
+          <select id="qrPriority" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm bg-white outline-none">
+            <option>Yüksek</option>
+            <option selected>Orta</option>
+            <option>Düşük</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-kiremit text-white py-2.5 rounded-xl font-semibold text-sm hover:bg-kiremit/90 transition">Hızlıca Kaydet</button>
+      </form>
+    </div>
+  </div>
 
-        function formatTL(val) {
-            return Number(val || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
-        }
+  <script>
+    const DEFAULT_DATA = {
+      events: [
+        { id: 'ETK-01', title: 'Tıp Fakültesi Ulusal Sempozyumu', date: '2026-12-22', location: 'Kavacık Konferans Salonu', status: 'Hazırlıkta', owner: 'Şüheda' },
+        { id: 'ETK-02', title: 'Kariyer ve Girişimcilik Günleri', date: '2027-01-14', location: 'Ana Kampüs Fuaye', status: 'Planlandı', owner: 'Şüheda' }
+      ],
+      supplies: [
+        { id: 'T1', eventId: 'ETK-01', item: 'Yaka Kartı & İp', qty: '150 Adet', vendor: 'Matbaa X', done: false },
+        { id: 'T2', eventId: 'ETK-01', item: 'Kalem Pil (Mikrofon)', qty: '12 Adet', vendor: 'İdari İşler', done: true },
+        { id: 'T3', eventId: 'ETK-02', item: 'Kokteyl İkramlık', qty: '200 Kişi', vendor: 'Catering Y', done: false }
+      ],
+      contacts: [
+        { id: 'C1', eventId: 'ETK-01', name: 'Prof. Dr. Ahmet Y.', phone: '05320000000', topic: 'Konuşmacı sunum dosyası', called: true },
+        { id: 'C2', eventId: 'ETK-01', name: 'Teknik İşler (Salon)', phone: '1234', topic: 'Ses sistemi ve projeksiyon testi', called: false },
+        { id: 'C3', eventId: 'ETK-02', name: 'Kurumsal İletişim', phone: '1105', topic: 'Afiş ve duyuru paylaşımı', called: false }
+      ],
+      invoices: [
+        { id: 'F1', eventId: 'ETK-01', vendor: 'Matbaa X (Baskı)', no: 'FTR-2026-842', amount: 8500, status: 'Muhasebede' },
+        { id: 'F2', eventId: 'ETK-01', vendor: 'Çiçekçi Z (Sahne)', no: '-', amount: 2200, status: 'Bekliyor' },
+        { id: 'F3', eventId: 'ETK-02', vendor: 'Plaket & Hediye Seti', no: 'FTR-2026-901', amount: 5400, status: 'Ödendi' }
+      ],
+      requests: [
+        { id: 'R1', eventId: 'ETK-01', date: '17.12 09:30', who: 'Dekanlık', note: '3 adet ekstra uzatma kablosu lazım', priority: 'Yüksek', done: false },
+        { id: 'R2', eventId: 'ETK-01', date: '17.12 09:45', who: 'Konuşmacı Asistanı', note: 'Çay/su ikramı VIP odaya erken gelsin', priority: 'Orta', done: true }
+      ]
+    };
 
-        function getEventProgress(eventId) {
-            const s = state.supplies.filter(x => x.eventId === eventId);
-            const c = state.contacts.filter(x => x.eventId === eventId);
-            const u = state.urgentNotes.filter(x => x.eventId === eventId);
-            const total = s.length + c.length + u.length;
-            if (total === 0) return 0;
-            const done = s.filter(x => x.done).length + c.filter(x => x.status === 'Arandı - Onaylandı').length + u.filter(x => x.done).length;
-            return Math.round((done / total) * 100);
-        }
+    let state = JSON.parse(localStorage.getItem('nurEtkinlikDataV2')) || DEFAULT_DATA;
+    let currentView = 'etkinlikler';
+    let selectedEventId = null;
+    let detailTab = 'tedarik';
 
-        // ======================= SHEETJS EXCEL DIŞA AKTARMA (5 SEKME) =======================
-        function exportToExcel() {
-            try {
-                if (typeof XLSX === 'undefined') {
-                    showToast('SheetJS yüklenemedi. İnternet bağlantısını kontrol edin.');
-                    return;
-                }
-                const wb = XLSX.utils.book_new();
+    function saveState() {
+      localStorage.setItem('nurEtkinlikDataV2', JSON.stringify(state));
+    }
 
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.events.map(e => ({
-                    'Etkinlik ID': e.id,
-                    'Etkinlik Adı': e.title,
-                    'Tarih': formatDateTR(e.date),
-                    'Konum': e.location,
-                    'Durum': e.status,
-                    'Sorumlu': e.owner
-                }))), 'Etkinlikler');
+    function fmtMoney(n) {
+      return Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+    }
 
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.supplies.map(s => ({
-                    'Etkinlik ID': s.eventId,
-                    'Malzeme / Hizmet': s.name,
-                    'Adet': s.qty,
-                    'Birim / Tedarikçi': s.vendor || '-',
-                    'Durum': s.done ? 'Alındı' : s.status,
-                    'Not': s.note || '-'
-                }))), 'Alinacaklar_Tedarik');
+    function statusBadge(st) {
+      const map = {
+        'Hazırlıkta': 'bg-hardal/20 text-amber-900 border-hardal/40',
+        'Planlandı': 'bg-blue-50 text-blue-800 border-blue-200',
+        'Onay Bekliyor': 'bg-orange-50 text-orange-800 border-orange-200',
+        'Tamamlandı': 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      };
+      return map[st] || 'bg-slate-100 text-slate-700 border-slate-200';
+    }
 
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.contacts.map(c => ({
-                    'Etkinlik ID': c.eventId,
-                    'Kişi / Birim': c.name,
-                    'Telefon': c.phone,
-                    'Arama Konusu': c.topic,
-                    'Durum': c.status,
-                    'Son Güncelleme': c.updated || '-'
-                }))), 'Aranacaklar_Iletisim');
+    function invBadge(st) {
+      if (st === 'Ödendi') return 'bg-emerald-100 text-emerald-800';
+      if (st === 'Muhasebede') return 'bg-amber-100 text-amber-800';
+      return 'bg-red-100 text-red-800';
+    }
 
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.invoices.map(i => ({
-                    'Etkinlik ID': i.eventId,
-                    'Firma / Kalem': i.vendor,
-                    'Fatura No': i.invoiceNo || '-',
-                    'Tutar (TL)': Number(i.amount || 0),
-                    'Durum': i.status,
-                    'Muhasebe İletim Tarihi': i.date || '-'
-                }))), 'Faturalar_Butce');
+    function getEventTitle(id) {
+      const ev = state.events.find(e => e.id === id);
+      return ev ? ev.title : 'Genel';
+    }
 
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.urgentNotes.map(u => ({
-                    'Tarih / Saat': u.datetime,
-                    'Etkinlik ID': u.eventId,
-                    'Kim İstedi?': u.who,
-                    'Talep / Not': u.note,
-                    'Öncelik': u.priority,
-                    'Durum': u.done ? 'Tamamlandı' : 'Yapılacak'
-                }))), 'Hizli_Istekler');
+    function switchMainView(view) {
+      selectedEventId = null;
+      currentView = view;
+      render();
+    }
 
-                XLSX.writeFile(wb, 'Nur_Etkinlik_Raporu.xlsx');
-                showToast('5 sekmeli Excel raporu indirildi');
-            } catch (err) {
-                showToast('Excel oluşturulurken hata oluştu');
-            }
-        }
+    function openDetail(id) {
+      selectedEventId = id;
+      detailTab = 'tedarik';
+      render();
+    }
 
-        // ======================= GÖRÜNÜM YÖNETİMİ =======================
-        function switchView(view) {
-            currentView = view;
-            ['events', 'detail', 'supplies', 'contacts', 'invoices'].forEach(v => {
-                document.getElementById('view-' + v).classList.add('hidden');
-            });
-            document.getElementById('view-' + view).classList.remove('hidden');
+    function closeDetail() {
+      selectedEventId = null;
+      render();
+    }
 
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-nefti');
-                btn.classList.add('text-neutral-400');
-            });
-            const navTarget = view === 'detail' ? 'events' : view;
-            const activeBtn = document.getElementById('nav-' + navTarget);
-            if (activeBtn) {
-                activeBtn.classList.add('text-nefti');
-                activeBtn.classList.remove('text-neutral-400');
-            }
+    function updateNavStyles() {
+      document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+        const active = !selectedEventId && btn.dataset.nav === currentView;
+        btn.className = `nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${active ? 'bg-krem text-nefti font-bold shadow' : 'text-white/80 hover:bg-white/10 hover:text-white'}`;
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = !selectedEventId && btn.dataset.nav === currentView;
+        btn.className = `nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${active ? 'text-nefti font-bold' : 'text-slate-400'}`;
+      });
+    }
 
-            if (view === 'events') renderEvents();
-            if (view === 'supplies') renderAllSupplies();
-            if (view === 'contacts') renderAllContacts();
-            if (view === 'invoices') renderAllInvoices();
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        }
+    function render() {
+      updateNavStyles();
+      const backBtn = document.getElementById('backBtn');
+      const headerTitle = document.getElementById('headerTitle');
+      const headerSubtitle = document.getElementById('headerSubtitle');
+      const main = document.getElementById('appMain');
 
-        function openEventDetail(eventId) {
-            selectedEventId = eventId;
-            currentDetailTab = 'supplies';
-            switchView('detail');
-            renderEventDetail();
-        }
+      if (selectedEventId) {
+        const ev = state.events.find(e => e.id === selectedEventId);
+        if (!ev) { selectedEventId = null; return render(); }
+        backBtn.classList.remove('hidden');
+        headerTitle.textContent = ev.title;
+        headerSubtitle.textContent = `${ev.date} • ${ev.location || 'Konum belirtilmedi'}`;
+        main.innerHTML = renderEventDetail(ev);
+        return;
+      }
 
-        // ======================= MODALLAR =======================
-        function populateEventSelects(defaultId = null) {
-            const target = defaultId || selectedEventId;
-            const html = state.events.map(e => `<option value="${e.id}" ${e.id === target ? 'selected' : ''}>${e.id} • ${e.title}</option>`).join('');
-            ['u-event', 's-event', 'c-event', 'i-event'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = html;
-            });
-        }
+      backBtn.classList.add('hidden');
+      const titles = {
+        etkinlikler: ['Etkinlikler', `${state.events.length} aktif kayıt`],
+        tedarik: ['Alınacaklar & Tedarik', 'Tüm etkinliklerin malzeme listesi'],
+        iletisim: ['Aranacaklar & İletişim', 'Tek tıkla arama ve takip'],
+        faturalar: ['Faturalar & Bütçe', 'Muhasebe ve ödeme durumları'],
+        istekler: ['Hızlı / Gayri Resmi İstekler', 'Anlık ve acil talepler']
+      };
+      headerTitle.textContent = titles[currentView][0];
+      headerSubtitle.textContent = titles[currentView][1];
 
-        function openModal(id, preselectEventId = null) {
-            populateEventSelects(preselectEventId);
-            if (id === 'modal-event') document.getElementById('e-date').valueAsDate = new Date();
-            document.getElementById(id).classList.remove('hidden');
-        }
+      if (currentView === 'etkinlikler') main.innerHTML = renderEventsView();
+      else if (currentView === 'tedarik') main.innerHTML = renderSuppliesView(null);
+      else if (currentView === 'iletisim') main.innerHTML = renderContactsView(null);
+      else if (currentView === 'faturalar') main.innerHTML = renderInvoicesView(null);
+      else if (currentView === 'istekler') main.innerHTML = renderRequestsView(null);
+    }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-        }
+    function renderEventsView() {
+      const pendingSup = state.supplies.filter(s => !s.done).length;
+      const pendingCalls = state.contacts.filter(c => !c.called).length;
+      const pendingInv = state.invoices.filter(i => i.status !== 'Ödendi').length;
+      const pendingReq = state.requests.filter(r => !r.done).length;
 
-        function openAddForCurrentEvent() {
-            const map = { supplies: 'modal-supply', contacts: 'modal-contact', invoices: 'modal-invoice', urgent: 'modal-urgent' };
-            openModal(map[currentDetailTab], selectedEventId);
-        }
+      const stats = `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs text-slate-500">Bekleyen Tedarik</p>
+            <p class="text-2xl font-bold text-nefti mt-1">${pendingSup}</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs text-slate-500">Aranacak Kişi</p>
+            <p class="text-2xl font-bold text-hardal mt-1">${pendingCalls}</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs text-slate-500">Açık Fatura</p>
+            <p class="text-2xl font-bold text-slate-800 mt-1">${pendingInv}</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs text-slate-500">Acil İstek</p>
+            <p class="text-2xl font-bold text-kiremit mt-1">${pendingReq}</p>
+          </div>
+        </div>
+      `;
 
-        // ======================= RENDER: ETKİNLİKLER (ANA SAYFA) =======================
-        function renderEvents() {
-            document.getElementById('stat-events').textContent = state.events.length;
-            document.getElementById('stat-supplies').textContent = state.supplies.filter(s => !s.done).length;
-            document.getElementById('stat-urgent').textContent = state.urgentNotes.filter(u => !u.done).length;
+      const cards = state.events.map(ev => {
+        const sList = state.supplies.filter(s => s.eventId === ev.id);
+        const sDone = sList.filter(s => s.done).length;
+        const pct = sList.length ? Math.round((sDone / sList.length) * 100) : 0;
+        const openReq = state.requests.filter(r => r.eventId === ev.id && !r.done).length;
 
-            const list = document.getElementById('events-list');
-            list.innerHTML = state.events.length ? state.events.map(e => {
-                const pct = getEventProgress(e.id);
-                const badge = e.status === 'Tamamlandı'
-                    ? 'bg-hardal-soft text-[#856722]'
-                    : e.status === 'Hazırlıkta'
-                        ? 'bg-nefti-soft text-nefti'
-                        : 'bg-krem text-[#5B4E34]';
-                const openSup = state.supplies.filter(s => s.eventId === e.id && !s.done).length;
-                const openUrg = state.urgentNotes.filter(u => u.eventId === e.id && !u.done).length;
+        return `
+          <div onclick="openDetail('${ev.id}')" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-nefti/40 cursor-pointer transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${statusBadge(ev.status)}">${ev.status}</span>
+                ${openReq > 0 ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-kiremit text-white"><i class="fa-solid fa-bolt mr-1"></i>${openReq} acil</span>` : ''}
+              </div>
+              <h3 class="font-bold text-base text-slate-900 leading-snug">${ev.title}</h3>
+              <p class="text-xs text-slate-500 mt-2"><i class="fa-regular fa-calendar mr-1.5 text-nefti"></i>${ev.date}</p>
+              <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1.5 text-kiremit"></i>${ev.location || '-'}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="flex justify-between text-[11px] text-slate-600 mb-1.5">
+                <span>Tedarik İlerlemesi</span>
+                <span class="font-bold">${sDone}/${sList.length} (%${pct})</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-nefti rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
-                return `
-                    <article onclick="openEventDetail('${e.id}')" class="bg-white rounded-2xl p-4 shadow-sm border border-black/5 space-y-3 cursor-pointer active:scale-[0.99] transition-transform">
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="text-[10px] font-extrabold tracking-wider text-neutral-400 uppercase">${e.id}</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badge}">${e.status}</span>
-                        </div>
-                        <h3 class="text-base font-extrabold text-[#1E2320] leading-snug">${e.title}</h3>
-                        <div class="flex flex-col gap-1 text-xs text-neutral-500">
-                            <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-nefti" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                ${formatDateTR(e.date)}
-                            </span>
-                            <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-kiremit" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                ${e.location}
-                            </span>
-                        </div>
-                        <div class="pt-1 space-y-1">
-                            <div class="flex justify-between text-[10px] font-bold text-neutral-500">
-                                <span>İlerleme: %${pct}</span>
-                                <span class="text-kiremit">${openUrg > 0 ? openUrg + ' Acil' : ''}${openUrg > 0 && openSup > 0 ? ' • ' : ''}${openSup > 0 ? openSup + ' Tedarik' : ''}</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-krem-light rounded-full overflow-hidden">
-                                <div class="h-full bg-nefti rounded-full" style="width:${pct}%"></div>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('') : `<p class="text-center text-xs text-neutral-400 py-10">Henüz etkinlik bulunmuyor.</p>`;
-        }
+      return stats + `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>`;
+    }
 
-        // ======================= RENDER: ETKİNLİK DETAY =======================
-        function renderEventDetail() {
-            const evt = state.events.find(e => e.id === selectedEventId);
-            if (!evt) return switchView('events');
+    function renderEventDetail(ev) {
+      const sList = state.supplies.filter(s => s.eventId === ev.id);
+      const cList = state.contacts.filter(c => c.eventId === ev.id);
+      const iList = state.invoices.filter(i => i.eventId === ev.id);
+      const rList = state.requests.filter(r => r.eventId === ev.id);
+      const sDone = sList.filter(s => s.done).length;
+      const pct = sList.length ? Math.round((sDone / sList.length) * 100) : 0;
 
-            document.getElementById('detail-id').textContent = evt.id;
-            document.getElementById('detail-title').textContent = evt.title;
-            document.getElementById('detail-date').textContent = formatDateTR(evt.date);
-            document.getElementById('detail-location').textContent = evt.location;
-            document.getElementById('detail-owner').textContent = evt.owner;
+      const tabs = [
+        { key: 'tedarik', label: 'Tedarik', icon: 'fa-boxes-stacked', count: sList.length },
+        { key: 'iletisim', label: 'Aranacaklar', icon: 'fa-phone-volume', count: cList.length },
+        { key: 'faturalar', label: 'Faturalar', icon: 'fa-file-invoice-dollar', count: iList.length },
+        { key: 'istekler', label: 'Hızlı İstek', icon: 'fa-bolt', count: rList.length }
+      ];
 
-            const pct = getEventProgress(evt.id);
-            document.getElementById('detail-progress-text').textContent = `%${pct}`;
-            document.getElementById('detail-progress-bar').style.width = `${pct}%`;
+      let tabContent = '';
+      if (detailTab === 'tedarik') tabContent = renderSuppliesView(ev.id);
+      else if (detailTab === 'iletisim') tabContent = renderContactsView(ev.id);
+      else if (detailTab === 'faturalar') tabContent = renderInvoicesView(ev.id);
+      else tabContent = renderRequestsView(ev.id);
 
-            const statuses = ['Planlandı', 'Hazırlıkta', 'Tamamlandı'];
-            document.getElementById('detail-status-switcher').innerHTML = statuses.map(st => `
-                <button onclick="setEventStatus('${evt.id}', '${st}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors ${evt.status === st ? 'bg-nefti text-krem border-nefti' : 'bg-white text-neutral-500 border-black/10'}">
-                    ${st}
-                </button>
-            `).join('');
+      return `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm mb-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="text-xs font-mono text-slate-400">${ev.id}</span>
+                <select onchange="changeEventStatus('${ev.id}', this.value)" class="text-xs font-bold px-3 py-1 rounded-full border outline-none cursor-pointer ${statusBadge(ev.status)}">
+                  ${['Planlandı', 'Hazırlıkta', 'Onay Bekliyor', 'Tamamlandı'].map(s => `<option ${s===ev.status?'selected':''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <p class="text-xs text-slate-600"><i class="fa-solid fa-user mr-1.5 text-nefti"></i>Sorumlu: <strong>${ev.owner}</strong></p>
+            </div>
+            <div class="w-full md:w-64">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-500">Genel Tedarik</span>
+                <span class="font-bold text-nefti">%${pct}</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-nefti rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-            switchDetailTab(currentDetailTab, true);
-        }
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-4 pb-1">
+          ${tabs.map(t => `
+            <button onclick="detailTab='${t.key}'; render();" class="shrink-0 px-4 py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-2 border transition ${detailTab===t.key ? 'bg-nefti text-white border-nefti shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+              <i class="fa-solid ${t.icon}"></i> ${t.label}
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] ${detailTab===t.key ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">${t.count}</span>
+            </button>
+          `).join('')}
+        </div>
 
-        function setEventStatus(id, status) {
-            const evt = state.events.find(e => e.id === id);
-            if (!evt) return;
-            evt.status = status;
-            saveState();
-            renderEventDetail();
-            showToast('Durum güncellendi: ' + status);
-        }
+        ${tabContent}
+      `;
+    }
 
-        function deleteCurrentEvent() {
-            if (!selectedEventId) return;
-            state.events = state.events.filter(e => e.id !== selectedEventId);
-            state.supplies = state.supplies.filter(s => s.eventId !== selectedEventId);
-            state.contacts = state.contacts.filter(c => c.eventId !== selectedEventId);
-            state.invoices = state.invoices.filter(i => i.eventId !== selectedEventId);
-            state.urgentNotes = state.urgentNotes.filter(u => u.eventId !== selectedEventId);
-            saveState();
-            showToast('Etkinlik silindi');
-            switchView('events');
-        }
+    function renderSuppliesView(eventId) {
+      const list = eventId ? state.supplies.filter(s => s.eventId === eventId) : state.supplies;
+      const addForm = eventId ? `
+        <form onsubmit="addSupply(event, '${eventId}')" class="bg-white p-4 rounded-2xl border border-slate-200 mb-4 grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input required id="supItem" type="text" placeholder="Malzeme / Hizmet" class="px-3 py-2 border rounded-xl text-sm outline-none sm:col-span-2" />
+          <input id="supQty" type="text" placeholder="Adet (örn: 10 Adet)" class="px-3 py-2 border rounded-xl text-sm outline-none" />
+          <button type="submit" class="bg-nefti text-white rounded-xl py-2 px-4 text-sm font-semibold hover:bg-nefti/90">+ Ekle</button>
+        </form>
+      ` : '';
 
-        function switchDetailTab(tab, skipHighlight = false) {
-            currentDetailTab = tab;
-            const titles = {
-                supplies: 'Tedarik & Alınacaklar',
-                contacts: 'Aranacaklar & İletişim',
-                invoices: 'Faturalar & Bütçe',
-                urgent: 'Hızlı İstekler'
-            };
-            document.getElementById('detail-tab-title').textContent = titles[tab];
+      const items = list.length ? list.map(s => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3 ${s.done ? 'opacity-65' : ''}">
+          <div class="flex items-start gap-3 min-w-0">
+            <input type="checkbox" ${s.done?'checked':''} onchange="toggleSupply('${s.id}')" class="w-5 h-5 mt-0.5 accent-nefti cursor-pointer rounded" />
+            <div class="min-w-0">
+              <p class="font-semibold text-sm ${s.done ? 'line-through text-slate-400' : 'text-slate-800'}">${s.item}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${s.qty || '-'} • ${s.vendor || 'Tedarikçi belirtilmedi'} ${!eventId ? `• <span class="text-nefti font-medium">${getEventTitle(s.eventId)}</span>` : ''}</p>
+            </div>
+          </div>
+          <button onclick="deleteItem('supplies','${s.id}')" class="text-slate-300 hover:text-kiremit p-1"><i class="fa-solid fa-trash-can"></i></button>
+        </div>
+      `).join('') : `<p class="text-center text-sm text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-200">Henüz kayıtlı tedarik bulunmuyor.</p>`;
 
-            ['supplies', 'contacts', 'invoices', 'urgent'].forEach(t => {
-                const btn = document.getElementById('dtab-' + t);
-                if (t === tab) {
-                    btn.className = 'shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-nefti text-krem shadow-sm';
-                } else {
-                    btn.className = 'shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-white text-neutral-600 border border-black/5';
-                }
-            });
+      return addForm + `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${items}</div>`;
+    }
 
-            const container = document.getElementById('detail-tab-content');
-            if (tab === 'supplies') {
-                const items = state.supplies.filter(s => s.eventId === selectedEventId);
-                container.innerHTML = items.length ? items.map(supplyCardHTML).join('') : emptyHTML('Bu etkinliğe ait tedarik kaydı yok.');
-            } else if (tab === 'contacts') {
-                const items = state.contacts.filter(c => c.eventId === selectedEventId);
-                container.innerHTML = items.length ? items.map(contactCardHTML).join('') : emptyHTML('Bu etkinliğe ait iletişim kaydı yok.');
-            } else if (tab === 'invoices') {
-                const items = state.invoices.filter(i => i.eventId === selectedEventId);
-                container.innerHTML = items.length ? items.map(invoiceCardHTML).join('') : emptyHTML('Bu etkinliğe ait fatura kaydı yok.');
-            } else if (tab === 'urgent') {
-                const items = state.urgentNotes.filter(u => u.eventId === selectedEventId);
-                container.innerHTML = items.length ? items.map(urgentCardHTML).join('') : emptyHTML('Bu etkinliğe ait acil istek yok.');
-            }
-        }
+    function renderContactsView(eventId) {
+      const list = eventId ? state.contacts.filter(c => c.eventId === eventId) : state.contacts;
+      const addForm = eventId ? `
+        <form onsubmit="addContact(event, '${eventId}')" class="bg-white p-4 rounded-2xl border border-slate-200 mb-4 grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input required id="conName" type="text" placeholder="Kişi / Birim" class="px-3 py-2 border rounded-xl text-sm outline-none" />
+          <input required id="conPhone" type="tel" placeholder="Telefon / Dahili" class="px-3 py-2 border rounded-xl text-sm outline-none" />
+          <input id="conTopic" type="text" placeholder="Konu" class="px-3 py-2 border rounded-xl text-sm outline-none" />
+          <button type="submit" class="bg-nefti text-white rounded-xl py-2 px-4 text-sm font-semibold">+ Ekle</button>
+        </form>
+      ` : '';
 
-        function emptyHTML(text) {
-            return `<div class="bg-white rounded-2xl p-6 text-center text-xs text-neutral-400 border border-dashed border-black/10">${text}</div>`;
-        }
+      const items = list.length ? list.map(c => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <input type="checkbox" ${c.called?'checked':''} onchange="toggleContact('${c.id}')" class="w-5 h-5 mt-0.5 accent-nefti cursor-pointer" />
+            <div class="min-w-0">
+              <p class="font-semibold text-sm ${c.called ? 'line-through text-slate-400' : 'text-slate-800'}">${c.name}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${c.topic || '-'} ${!eventId ? `• <span class="text-nefti font-medium">${getEventTitle(c.eventId)}</span>` : ''}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="tel:${c.phone}" class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 flex items-center justify-center transition"><i class="fa-solid fa-phone"></i></a>
+            <button onclick="deleteItem('contacts','${c.id}')" class="text-slate-300 hover:text-kiremit p-1"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+      `).join('') : `<p class="text-center text-sm text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-200">Henüz aranacak kişi eklenmedi.</p>`;
 
-        // ======================= KART ŞABLONLARI =======================
-        function supplyCardHTML(s) {
-            return `
-                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-black/5 flex items-start gap-3">
-                    <button onclick="toggleSupply('${s.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${s.done ? 'bg-nefti border-nefti text-krem' : 'border-neutral-300'}">
-                        ${s.done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
-                    </button>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <p class="text-sm font-bold ${s.done ? 'line-through text-neutral-400' : 'text-[#1E2320]'}">${s.name}</p>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${s.done ? 'bg-nefti-soft text-nefti' : 'bg-hardal-soft text-[#856722]'}">${s.done ? 'Alındı' : s.status}</span>
-                        </div>
-                        <p class="text-xs text-neutral-500 mt-0.5">${s.eventId} • ${s.qty} • ${s.vendor || '-'}</p>
-                        ${s.note ? `<p class="text-[11px] text-neutral-400 mt-0.5">${s.note}</p>` : ''}
-                    </div>
-                </div>`;
-        }
+      return addForm + `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${items}</div>`;
+    }
 
-        function contactCardHTML(c) {
-            const isDone = c.status === 'Arandı - Onaylandı';
-            return `
-                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-black/5 flex items-center justify-between gap-2.5">
-                    <div class="min-w-0 flex-1">
-                        <p class="text-sm font-extrabold text-[#1E2320] truncate">${c.name}</p>
-                        <p class="text-xs text-neutral-500 truncate">${c.eventId} • ${c.topic}</p>
-                        <button onclick="toggleContactStatus('${c.id}')" class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-nefti-soft text-nefti' : 'bg-kiremit-soft text-kiremit'}">${c.status}</button>
-                    </div>
-                    <a href="tel:${c.phone.replace(/\s+/g, '')}" class="w-11 h-11 rounded-2xl bg-nefti text-krem flex items-center justify-center shrink-0 shadow-sm active:scale-95" aria-label="Ara">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    </a>
-                </div>`;
-        }
+    function renderInvoicesView(eventId) {
+      const list = eventId ? state.invoices.filter(i => i.eventId === eventId) : state.invoices;
+      const total = list.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const addForm = eventId ? `
+        <form onsubmit="addInvoice(event, '${eventId}')" class="bg-white p-4 rounded-2xl border border-slate-200 mb-4 grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input required id="invVendor" type="text" placeholder="Firma / Kalem" class="px-3 py-2 border rounded-xl text-sm outline-none sm:col-span-2" />
+          <input required id="invAmount" type="number" step="0.01" placeholder="Tutar (TL)" class="px-3 py-2 border rounded-xl text-sm outline-none" />
+          <button type="submit" class="bg-nefti text-white rounded-xl py-2 px-4 text-sm font-semibold">+ Ekle</button>
+        </form>
+      ` : '';
 
-        function invoiceCardHTML(i) {
-            let badge = 'bg-kiremit-soft text-kiremit';
-            if (i.status === 'Muhasebede') badge = 'bg-nefti-soft text-nefti';
-            if (i.status === 'Ödendi') badge = 'bg-hardal-soft text-[#856722]';
-            return `
-                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-black/5 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <p class="text-sm font-bold text-[#1E2320] truncate">${i.vendor}</p>
-                        <p class="text-[11px] text-neutral-500">${i.eventId} • No: ${i.invoiceNo || '-'}</p>
-                        <p class="text-sm font-extrabold text-nefti mt-0.5">${formatTL(i.amount)}</p>
-                    </div>
-                    <button onclick="cycleInvoiceStatus('${i.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold ${badge} active:scale-95">${i.status}</button>
-                </div>`;
-        }
+      const summary = `<div class="bg-krem/50 border border-hardal/40 rounded-xl p-3 mb-4 flex justify-between items-center text-sm">
+        <span class="font-semibold text-nefti">Toplam Fatura Tutarı</span>
+        <span class="font-bold text-slate-900">${fmtMoney(total)}</span>
+      </div>`;
 
-        function urgentCardHTML(u) {
-            const pBadge = u.priority === 'Yüksek' ? 'bg-kiremit text-white' : u.priority === 'Orta' ? 'bg-hardal text-white' : 'bg-nefti text-krem';
-            return `
-                <div class="bg-white rounded-2xl p-3.5 shadow-sm border ${u.done ? 'border-black/5 opacity-70' : 'border-kiremit/25'} flex items-start gap-3">
-                    <button onclick="toggleUrgent('${u.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${u.done ? 'bg-nefti border-nefti text-krem' : 'border-kiremit/60'}">
-                        ${u.done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
-                    </button>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-bold text-nefti">${u.who}</span>
-                            <span class="px-2 py-0.5 rounded-full text-[9px] font-bold ${pBadge}">${u.priority}</span>
-                        </div>
-                        <p class="text-sm mt-1 ${u.done ? 'line-through text-neutral-400' : 'text-[#1E2320] font-medium'}">${u.note}</p>
-                        <p class="text-[10px] text-neutral-400 mt-1">${u.eventId} • ${u.datetime}</p>
-                    </div>
-                </div>`;
-        }
+      const items = list.length ? list.map(i => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-semibold text-sm text-slate-800">${i.vendor}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${i.no !== '-' ? i.no + ' • ' : ''}<strong class="text-slate-700">${fmtMoney(i.amount)}</strong> ${!eventId ? `• <span class="text-nefti">${getEventTitle(i.eventId)}</span>` : ''}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="cycleInvoiceStatus('${i.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-full cursor-pointer transition ${invBadge(i.status)}">${i.status}</button>
+            <button onclick="deleteItem('invoices','${i.id}')" class="text-slate-300 hover:text-kiremit p-1"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+      `).join('') : `<p class="text-center text-sm text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-200">Henüz fatura kaydı yok.</p>`;
 
-        // ======================= RENDER: GENEL SEKMELER =======================
-        function renderAllSupplies() {
-            document.getElementById('supplies-list').innerHTML = state.supplies.length ? state.supplies.map(supplyCardHTML).join('') : emptyHTML('Kayıtlı tedarik yok.');
-        }
+      return addForm + summary + `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${items}</div>`;
+    }
 
-        function renderAllContacts() {
-            document.getElementById('contacts-list').innerHTML = state.contacts.length ? state.contacts.map(contactCardHTML).join('') : emptyHTML('Kayıtlı kişi yok.');
-        }
+    function renderRequestsView(eventId) {
+      const list = eventId ? state.requests.filter(r => r.eventId === eventId) : state.requests;
+      const items = list.length ? list.map(r => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start justify-between gap-3 ${r.done ? 'opacity-60' : ''}">
+          <div class="flex items-start gap-3 min-w-0">
+            <input type="checkbox" ${r.done?'checked':''} onchange="toggleRequest('${r.id}')" class="w-5 h-5 mt-0.5 accent-kiremit cursor-pointer" />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-kiremit/10 text-kiremit">${r.priority}</span>
+                <span class="text-[11px] text-slate-400">${r.date}</span>
+              </div>
+              <p class="text-sm font-medium ${r.done ? 'line-through text-slate-400' : 'text-slate-800'}">${r.note}</p>
+              <p class="text-xs text-slate-500 mt-1">İsteyen: <strong>${r.who || '-'}</strong> ${!eventId ? `• <span class="text-nefti">${getEventTitle(r.eventId)}</span>` : ''}</p>
+            </div>
+          </div>
+          <button onclick="deleteItem('requests','${r.id}')" class="text-slate-300 hover:text-kiremit p-1"><i class="fa-solid fa-trash-can"></i></button>
+        </div>
+      `).join('') : `<p class="text-center text-sm text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-200">Kayıtlı hızlı istek yok.</p>`;
 
-        function renderAllInvoices() {
-            const total = state.invoices.reduce((acc, i) => acc + Number(i.amount || 0), 0);
-            const paid = state.invoices.filter(i => i.status === 'Ödendi').length;
-            document.getElementById('invoice-total').textContent = formatTL(total);
-            document.getElementById('inv-stat-paid').textContent = `${paid} Ödendi`;
-            document.getElementById('inv-stat-pending').textContent = `${state.invoices.length - paid} Süreçte`;
-            document.getElementById('invoices-list').innerHTML = state.invoices.length ? state.invoices.map(invoiceCardHTML).join('') : emptyHTML('Kayıtlı fatura yok.');
-        }
+      return `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${items}</div>`;
+    }
 
-        // ======================= AKSİYONLAR & CRUD =======================
-        function refreshCurrent() {
-            if (currentView === 'events') renderEvents();
-            if (currentView === 'detail') renderEventDetail();
-            if (currentView === 'supplies') renderAllSupplies();
-            if (currentView === 'contacts') renderAllContacts();
-            if (currentView === 'invoices') renderAllInvoices();
-        }
+    // İŞLEMLER
+    function openModal(id) {
+      if (id === 'hizliIstekModal') {
+        const sel = document.getElementById('qrEventId');
+        sel.innerHTML = state.events.map(e => `<option value="${e.id}" ${e.id===selectedEventId?'selected':''}>${e.title}</option>`).join('');
+      }
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openNewEventModal() { openModal('newEventModal'); }
 
-        function toggleSupply(id) {
-            const s = state.supplies.find(x => x.id === id);
-            if (!s) return;
-            s.done = !s.done;
-            s.status = s.done ? 'Alındı' : 'Sipariş Verildi';
-            saveState();
-            refreshCurrent();
-        }
+    function addEvent(e) {
+      e.preventDefault();
+      const id = 'ETK-' + String(state.events.length + 1).padStart(2, '0');
+      state.events.unshift({
+        id,
+        title: document.getElementById('evTitle').value.trim(),
+        date: document.getElementById('evDate').value,
+        location: document.getElementById('evLocation').value.trim(),
+        status: document.getElementById('evStatus').value,
+        owner: document.getElementById('evOwner').value.trim() || 'Şüheda'
+      });
+      saveState(); e.target.reset(); closeModal('newEventModal'); render();
+    }
 
-        function toggleContactStatus(id) {
-            const c = state.contacts.find(x => x.id === id);
-            if (!c) return;
-            c.status = c.status === 'Arandı - Onaylandı' ? 'Aranacak' : 'Arandı - Onaylandı';
-            c.updated = new Date().toLocaleDateString('tr-TR');
-            saveState();
-            refreshCurrent();
-        }
+    function changeEventStatus(id, status) {
+      const ev = state.events.find(e => e.id === id);
+      if (ev) { ev.status = status; saveState(); render(); }
+    }
 
-        function cycleInvoiceStatus(id) {
-            const i = state.invoices.find(x => x.id === id);
-            if (!i) return;
-            const order = ['Bekliyor', 'Muhasebede', 'Ödendi'];
-            i.status = order[(order.indexOf(i.status) + 1) % order.length];
-            i.date = new Date().toLocaleDateString('tr-TR');
-            saveState();
-            refreshCurrent();
-        }
+    function addSupply(e, eventId) {
+      e.preventDefault();
+      state.supplies.unshift({ id: 'T' + Date.now(), eventId, item: document.getElementById('supItem').value.trim(), qty: document.getElementById('supQty').value.trim(), vendor: '-', done: false });
+      saveState(); render();
+    }
+    function toggleSupply(id) { const x = state.supplies.find(s => s.id === id); if (x) { x.done = !x.done; saveState(); render(); } }
 
-        function toggleUrgent(id) {
-            const u = state.urgentNotes.find(x => x.id === id);
-            if (!u) return;
-            u.done = !u.done;
-            saveState();
-            refreshCurrent();
-        }
+    function addContact(e, eventId) {
+      e.preventDefault();
+      state.contacts.unshift({ id: 'C' + Date.now(), eventId, name: document.getElementById('conName').value.trim(), phone: document.getElementById('conPhone').value.trim(), topic: document.getElementById('conTopic').value.trim(), called: false });
+      saveState(); render();
+    }
+    function toggleContact(id) { const x = state.contacts.find(c => c.id === id); if (x) { x.called = !x.called; saveState(); render(); } }
 
-        function addEvent(e) {
-            e.preventDefault();
-            const nextNum = String(state.events.length + 1).padStart(2, '0');
-            state.events.unshift({
-                id: 'ETK-' + nextNum,
-                title: document.getElementById('e-title').value.trim(),
-                date: document.getElementById('e-date').value,
-                location: document.getElementById('e-location').value.trim(),
-                status: document.getElementById('e-status').value,
-                owner: document.getElementById('e-owner').value.trim() || 'Şüheda'
-            });
-            saveState();
-            e.target.reset();
-            closeModal('modal-event');
-            renderEvents();
-            showToast('Yeni etkinlik oluşturuldu');
-        }
+    function addInvoice(e, eventId) {
+      e.preventDefault();
+      state.invoices.unshift({ id: 'F' + Date.now(), eventId, vendor: document.getElementById('invVendor').value.trim(), no: '-', amount: Number(document.getElementById('invAmount').value), status: 'Bekliyor' });
+      saveState(); render();
+    }
+    function cycleInvoiceStatus(id) {
+      const x = state.invoices.find(i => i.id === id);
+      if (!x) return;
+      const order = ['Bekliyor', 'Muhasebede', 'Ödendi'];
+      x.status = order[(order.indexOf(x.status) + 1) % order.length];
+      saveState(); render();
+    }
 
-        function addSupply(e) {
-            e.preventDefault();
-            state.supplies.unshift({
-                id: 'SP-' + Date.now(),
-                eventId: document.getElementById('s-event').value,
-                name: document.getElementById('s-name').value.trim(),
-                qty: document.getElementById('s-qty').value.trim(),
-                vendor: document.getElementById('s-vendor').value.trim(),
-                note: document.getElementById('s-note').value.trim(),
-                status: 'Sipariş Verildi',
-                done: false
-            });
-            saveState();
-            e.target.reset();
-            closeModal('modal-supply');
-            refreshCurrent();
-            showToast('Tedarik eklendi');
-        }
+    function addQuickRequest(e) {
+      e.preventDefault();
+      const now = new Date();
+      const dt = `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      state.requests.unshift({
+        id: 'R' + Date.now(),
+        eventId: document.getElementById('qrEventId').value,
+        date: dt,
+        who: document.getElementById('qrWho').value.trim(),
+        note: document.getElementById('qrNote').value.trim(),
+        priority: document.getElementById('qrPriority').value,
+        done: false
+      });
+      saveState(); e.target.reset(); closeModal('hizliIstekModal'); render();
+    }
+    function toggleRequest(id) { const x = state.requests.find(r => r.id === id); if (x) { x.done = !x.done; saveState(); render(); } }
 
-        function addContact(e) {
-            e.preventDefault();
-            state.contacts.unshift({
-                id: 'CT-' + Date.now(),
-                eventId: document.getElementById('c-event').value,
-                name: document.getElementById('c-name').value.trim(),
-                phone: document.getElementById('c-phone').value.trim(),
-                topic: document.getElementById('c-topic').value.trim(),
-                status: 'Aranacak',
-                updated: new Date().toLocaleDateString('tr-TR')
-            });
-            saveState();
-            e.target.reset();
-            closeModal('modal-contact');
-            refreshCurrent();
-            showToast('Kişi eklendi');
-        }
+    function deleteItem(collection, id) {
+      state[collection] = state[collection].filter(x => x.id !== id);
+      saveState(); render();
+    }
 
-        function addInvoice(e) {
-            e.preventDefault();
-            state.invoices.unshift({
-                id: 'INV-' + Date.now(),
-                eventId: document.getElementById('i-event').value,
-                vendor: document.getElementById('i-vendor').value.trim(),
-                invoiceNo: document.getElementById('i-no').value.trim() || '-',
-                amount: parseFloat(document.getElementById('i-amount').value),
-                status: 'Bekliyor',
-                date: new Date().toLocaleDateString('tr-TR')
-            });
-            saveState();
-            e.target.reset();
-            closeModal('modal-invoice');
-            refreshCurrent();
-            showToast('Fatura kaydedildi');
-        }
+    // EXCEL EXPORT (5 SEKME)
+    function exportToExcel() {
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.events), "Etkinlikler");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.supplies.map(s => ({ Etkinlik: getEventTitle(s.eventId), Malzeme: s.item, Adet: s.qty, Tedarikci: s.vendor, Durum: s.done ? 'Alındı' : 'Bekliyor' }))), "Alinacaklar_Tedarik");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.contacts.map(c => ({ Etkinlik: getEventTitle(c.eventId), Kisi_Birim: c.name, Telefon: c.phone, Konu: c.topic, Durum: c.called ? 'Arandı' : 'Aranacak' }))), "Aranacaklar_Iletisim");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.invoices.map(i => ({ Etkinlik: getEventTitle(i.eventId), Firma_Kalem: i.vendor, Fatura_No: i.no, Tutar_TL: i.amount, Durum: i.status }))), "Faturalar_Butce");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.requests.map(r => ({ Tarih: r.date, Etkinlik: getEventTitle(r.eventId), Isteyen: r.who, Talep: r.note, Oncelik: r.priority, Durum: r.done ? 'Tamamlandı' : 'Yapılacak' }))), "Hizli_Istekler");
+      XLSX.writeFile(wb, "Nur_Etkinlik_Raporu.xlsx");
+    }
 
-        function addUrgent(e) {
-            e.preventDefault();
-            const now = new Date();
-            const dt = now.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit' }) + ' / ' +
-                       now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-            const priority = document.querySelector('input[name="u-priority"]:checked').value;
-
-            state.urgentNotes.unshift({
-                id: 'UR-' + Date.now(),
-                datetime: dt,
-                eventId: document.getElementById('u-event').value,
-                who: document.getElementById('u-who').value.trim(),
-                note: document.getElementById('u-note').value.trim(),
-                priority,
-                done: false
-            });
-            saveState();
-            e.target.reset();
-            closeModal('modal-urgent');
-            refreshCurrent();
-            showToast('Hızlı istek kaydedildi');
-        }
-
-        window.onload = function() {
-            renderEvents();
-        };
-    </script>
+    render();
+  </script>
 </body>
 </html>
